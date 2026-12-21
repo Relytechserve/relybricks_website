@@ -1,24 +1,18 @@
+import "server-only";
+
 export const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpqjgewz";
 
-export type FormspreeSubmitOptions = {
-  subject?: string;
-};
+const FORMSPREE_REFERER = "https://relybricks.com/contact";
 
-export async function submitToFormspree(
-  formData: FormData,
-  options: FormspreeSubmitOptions = {},
-): Promise<void> {
-  if (options.subject) {
-    formData.set("_subject", options.subject);
-  }
-
+export async function forwardEnquiryToFormspree(formData: FormData): Promise<boolean> {
   const res = await fetch(FORMSPREE_ENDPOINT, {
     method: "POST",
     body: formData,
-    headers: { Accept: "application/json" },
+    headers: {
+      Accept: "application/json",
+      Referer: FORMSPREE_REFERER,
+    },
   });
 
-  if (!res.ok) {
-    throw new Error("Form submission failed");
-  }
+  return res.ok;
 }
