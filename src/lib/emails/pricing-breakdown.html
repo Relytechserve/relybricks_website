@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>Your personalised Relybricks fee breakdown</title>
+  <!--[if mso]>
+  <noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+  <style>table, td, p, a, h1, h2 { font-family: Arial, sans-serif !important; }</style>
+  <![endif]-->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Progressive enhancement only; all core styling is inline. */
+    @media only screen and (max-width: 620px) {
+      .rb-outer { padding: 16px 8px !important; }
+      .rb-pad { padding-left: 20px !important; padding-right: 20px !important; }
+      .rb-h1 { font-size: 22px !important; line-height: 30px !important; }
+      .rb-total { font-size: 22px !important; }
+      .rb-btn a { display: block !important; }
+      .rb-sig-item { display: block !important; }
+      .rb-sig-sep { display: none !important; }
+    }
+    a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+  </style>
+</head>
+<!--
+  RELYBRICKS - PERSONALISED FEE BREAKDOWN (reusable template)
+  Placeholders:
+    {{Customer Name}}              e.g. Ananya Krishnan (use first name if preferred)
+    {{Property Location Clause}}   with location: " for your property in Adyar, Chennai"
+                                   without location: " for your property"
+    {{Monthly Rent}}               e.g. ₹25,000
+    {{Annual Rent}}                e.g. ₹3,00,000
+    {{Rate}}                       e.g. 12%
+    {{Minimum Fee Note}}           when the ₹21,000 minimum applies:
+                                     "Minimum annual management fee of ₹21,000 applies, as 12% of the annual rental value is lower."
+                                   otherwise leave empty
+    {{Annual Fee}}                 e.g. ₹36,000
+    {{Logo URL}}                   hosted logo URL or cid:relybricks-logo.png when sent as an inline attachment
+-->
+<body style="margin:0; padding:0; background-color:#f8fafc; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;">
+  <!-- Preheader (hidden preview text) -->
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#f8fafc;">
+    Your personalised Relybricks property management fee breakdown: {{Annual Fee}} + GST per year.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f8fafc;">
+    <tr>
+      <td class="rb-outer" align="center" style="padding:32px 12px;">
+
+        <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; width:100%; background-color:#ffffff; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden;">
+
+          <!-- 1. HEADER -->
+          <tr>
+            <td class="rb-pad" align="center" style="background-color:#ffffff; padding:28px 40px 22px 40px;">
+              <img src="{{Logo URL}}" width="120" height="119" alt="Relybricks Property Management" style="display:block; width:120px; height:auto; border:0; outline:none; text-decoration:none; font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:14px; color:#0f172a;">
+            </td>
+          </tr>
+          <tr>
+            <td style="height:4px; line-height:4px; font-size:0; background-color:#e18f0a;">&nbsp;</td>
+          </tr>
+
+          <!-- 2. GREETING -->
+          <tr>
+            <td class="rb-pad" style="padding:32px 40px 8px 40px; font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; color:#334155;">
+              <p style="margin:0 0 10px 0; font-family:'Sora', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:12px; line-height:16px; font-weight:600; letter-spacing:1.4px; text-transform:uppercase; color:#b66f07;">Personalised fee breakdown</p>
+              <h1 class="rb-h1" style="margin:0 0 18px 0; font-family:'Sora', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:25px; line-height:33px; font-weight:700; color:#0f172a;">Your property management estimate</h1>
+              <p style="margin:0 0 14px 0; font-size:16px; line-height:26px; color:#0f172a; font-weight:500;">Hi {{Customer Name}},</p>
+              <p style="margin:0 0 14px 0; font-size:15px; line-height:25px; color:#334155;">Thank you for using the Relybricks pricing calculator. Here is your personalised fee breakdown{{Property Location Clause}}, so you can see exactly how the estimate is worked out.</p>
+            </td>
+          </tr>
+
+          <!-- 3. FEE BREAKDOWN CARD -->
+          <tr>
+            <td class="rb-pad" style="padding:14px 40px 8px 40px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:10px;">
+                <tr>
+                  <td style="padding:18px 22px 6px 22px; font-family:'Sora', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:13px; line-height:18px; font-weight:600; letter-spacing:0.6px; text-transform:uppercase; color:#0f172a;">Fee breakdown</td>
+                </tr>
+                <tr>
+                  <td style="padding:4px 22px 0 22px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;">
+                      <tr>
+                        <td style="padding:12px 0; border-bottom:1px solid #e2e8f0; font-size:15px; line-height:22px; color:#334155;">Expected monthly rent</td>
+                        <td align="right" style="padding:12px 0; border-bottom:1px solid #e2e8f0; font-size:15px; line-height:22px; font-weight:700; color:#0f172a; white-space:nowrap;">{{Monthly Rent}}<span style="font-weight:400; color:#64748b;">/month</span></td>
+                      </tr>
+                      <tr>
+                        <td style="padding:12px 0; border-bottom:1px solid #e2e8f0; font-size:15px; line-height:22px; color:#334155;">Annual rental value</td>
+                        <td align="right" style="padding:12px 0; border-bottom:1px solid #e2e8f0; font-size:15px; line-height:22px; font-weight:700; color:#0f172a; white-space:nowrap;">{{Annual Rent}}<span style="font-weight:400; color:#64748b;">/year</span></td>
+                      </tr>
+                      <tr>
+                        <td style="padding:12px 0; font-size:15px; line-height:22px; color:#334155; vertical-align:top;">Management rate{{Minimum Fee Note}}</td>
+                        <td align="right" style="padding:12px 0; font-size:15px; line-height:22px; font-weight:700; color:#0f172a; vertical-align:top; white-space:nowrap;">{{Rate}}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <!-- Highlighted total -->
+                <tr>
+                  <td style="padding:0 10px 10px 10px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#0f172a; border-radius:8px;">
+                      <tr>
+                        <td style="padding:16px 16px 4px 16px; font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:13px; line-height:18px; font-weight:500; letter-spacing:0.4px; text-transform:uppercase; color:#fbd689;">Estimated annual management fee</td>
+                      </tr>
+                      <tr>
+                        <td class="rb-total" style="padding:0 16px 16px 16px; font-family:'Sora', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:26px; line-height:34px; font-weight:700; color:#ffffff;">{{Annual Fee}} <span style="font-size:16px; font-weight:600; color:#f4a41d;">+ GST</span></td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:10px 2px 0 2px; font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:12px; line-height:19px; color:#64748b;">Formula: monthly rental value &times; 12 &times; {{Rate}} &middot; minimum &#8377;21,000/year + applicable GST. This is an estimate based on the rental value you entered; your final fee is confirmed after we understand your property.</p>
+            </td>
+          </tr>
+
+          <!-- 4. WHAT'S INCLUDED -->
+          <tr>
+            <td class="rb-pad" style="padding:26px 40px 4px 40px; font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;">
+              <h2 style="margin:0 0 6px 0; font-family:'Sora', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:18px; line-height:26px; font-weight:600; color:#0f172a;">What&rsquo;s included in ongoing management</h2>
+              <p style="margin:0 0 12px 0; font-size:14px; line-height:22px; color:#334155;">One end-to-end property management service from one accountable team:</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td width="24" valign="top" style="padding:5px 0; font-size:15px; line-height:23px; font-weight:700; color:#e18f0a;">&#10003;</td>
+                  <td valign="top" style="padding:5px 0; font-size:15px; line-height:23px; color:#334155;"><strong style="color:#0f172a; font-weight:700;">Tenant management</strong> &ndash; tenant sourcing, screening and onboarding, and rental agreement coordination</td>
+                </tr>
+                <tr>
+                  <td width="24" valign="top" style="padding:5px 0; font-size:15px; line-height:23px; font-weight:700; color:#e18f0a;">&#10003;</td>
+                  <td valign="top" style="padding:5px 0; font-size:15px; line-height:23px; color:#334155;"><strong style="color:#0f172a; font-weight:700;">Rent and tenancy</strong> &ndash; tenant communication, rent collection and follow-up, renewal and move-out coordination</td>
+                </tr>
+                <tr>
+                  <td width="24" valign="top" style="padding:5px 0; font-size:15px; line-height:23px; font-weight:700; color:#e18f0a;">&#10003;</td>
+                  <td valign="top" style="padding:5px 0; font-size:15px; line-height:23px; color:#334155;"><strong style="color:#0f172a; font-weight:700;">Inspections</strong> &ndash; scheduled property inspections with photo and video reporting</td>
+                </tr>
+                <tr>
+                  <td width="24" valign="top" style="padding:5px 0; font-size:15px; line-height:23px; font-weight:700; color:#e18f0a;">&#10003;</td>
+                  <td valign="top" style="padding:5px 0; font-size:15px; line-height:23px; color:#334155;"><strong style="color:#0f172a; font-weight:700;">Maintenance</strong> &ndash; maintenance coordination and urgent property issue coordination</td>
+                </tr>
+                <tr>
+                  <td width="24" valign="top" style="padding:5px 0; font-size:15px; line-height:23px; font-weight:700; color:#e18f0a;">&#10003;</td>
+                  <td valign="top" style="padding:5px 0; font-size:15px; line-height:23px; color:#334155;"><strong style="color:#0f172a; font-weight:700;">Bills and payments</strong> &ndash; utility bill, property tax and association/community payment coordination</td>
+                </tr>
+                <tr>
+                  <td width="24" valign="top" style="padding:5px 0; font-size:15px; line-height:23px; font-weight:700; color:#e18f0a;">&#10003;</td>
+                  <td valign="top" style="padding:5px 0; font-size:15px; line-height:23px; color:#334155;"><strong style="color:#0f172a; font-weight:700;">Vacant homes and reporting</strong> &ndash; vacant-property oversight, and owner communication and reporting</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 5. BILLED SEPARATELY -->
+          <tr>
+            <td class="rb-pad" style="padding:18px 40px 4px 40px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#fffbeb; border-left:4px solid #e18f0a; border-radius:6px;">
+                <tr>
+                  <td style="padding:14px 16px; font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:14px; line-height:22px; color:#334155;">
+                    <strong style="color:#0f172a;">What&rsquo;s billed separately:</strong> Repairs, third-party vendor bills, and supervision for major works (15% project fee) are billed separately only when needed &mdash; always with your approval first.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 6. NEXT STEP / CTA -->
+          <tr>
+            <td class="rb-pad" style="padding:26px 40px 8px 40px; font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;">
+              <h2 style="margin:0 0 8px 0; font-family:'Sora', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:18px; line-height:26px; font-weight:600; color:#0f172a;">Next step</h2>
+              <p style="margin:0 0 18px 0; font-size:15px; line-height:25px; color:#334155;">If you&rsquo;d like to talk it through, just reply to this email with a couple of quick details:</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td width="24" valign="top" style="padding:3px 0; font-size:15px; line-height:23px; color:#e18f0a; font-weight:700;">1.</td>
+                  <td valign="top" style="padding:3px 0; font-size:15px; line-height:23px; color:#334155;">Whether the property is currently vacant or tenanted</td>
+                </tr>
+                <tr>
+                  <td width="24" valign="top" style="padding:3px 0; font-size:15px; line-height:23px; color:#e18f0a; font-weight:700;">2.</td>
+                  <td valign="top" style="padding:3px 0; font-size:15px; line-height:23px; color:#334155;">A good time for a 10-minute call or WhatsApp chat</td>
+                </tr>
+              </table>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="rb-btn" style="margin:22px 0 10px 0;">
+                <tr>
+                  <td align="center" bgcolor="#e18f0a" style="border-radius:8px; background-color:#e18f0a;">
+                    <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="mailto:info@relybricks.com?subject=My%20Relybricks%20fee%20breakdown" style="height:46px;v-text-anchor:middle;width:290px;" arcsize="17%" stroke="f" fillcolor="#e18f0a"><w:anchorlock/><center style="color:#0f172a;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">Reply to schedule a quick call</center></v:roundrect><![endif]-->
+                    <!--[if !mso]><!-- -->
+                    <a href="mailto:info@relybricks.com?subject=My%20Relybricks%20fee%20breakdown" style="display:inline-block; padding:13px 26px; font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:15px; line-height:20px; font-weight:700; color:#0f172a; text-decoration:none; border-radius:8px; background-color:#e18f0a;">Reply to schedule a quick call</a>
+                    <!--<![endif]-->
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:0 0 6px 0; font-size:13px; line-height:21px; color:#64748b;">Or simply reply directly to this email &mdash; it comes straight to our team.</p>
+            </td>
+          </tr>
+
+          <!-- 7. SIGNATURE -->
+          <tr>
+            <td class="rb-pad" style="padding:22px 40px 30px 40px; font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:15px; line-height:24px; color:#334155;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr><td style="border-top:1px solid #e2e8f0; height:1px; line-height:1px; font-size:0; padding-bottom:20px;">&nbsp;</td></tr>
+              </table>
+              <p style="margin:0;">With warm regards,</p>
+              <p style="margin:10px 0 0 0; font-family:'Sora', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-weight:600; color:#0f172a;">The Relybricks Team</p>
+              <p style="margin:0;">Relybricks Property Management</p>
+              <p style="margin:0;"><span class="rb-sig-item" style="white-space:nowrap;"><a href="mailto:info@relybricks.com" style="color:#334155; text-decoration:none;">info@relybricks.com</a></span><span class="rb-sig-sep" style="white-space:nowrap;"> &nbsp;|&nbsp; </span><span class="rb-sig-item" style="white-space:nowrap;"><a href="tel:+919952004948" style="color:#334155; text-decoration:none;">+91 99520 04948</a></span><span class="rb-sig-sep" style="white-space:nowrap;"> &nbsp;|&nbsp; </span><span class="rb-sig-item" style="white-space:nowrap;"><a href="https://relybricks.com" style="color:#b66f07; text-decoration:none; font-weight:500;">relybricks.com</a></span></p>
+            </td>
+          </tr>
+
+          <!-- FOOTER -->
+          <tr>
+            <td class="rb-pad" align="center" style="background-color:#0f172a; padding:16px 40px; font-family:'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:12px; line-height:18px; color:#cbd5e1;">
+              Relybricks Property Management &middot; Chennai, India<br>
+              <a href="https://relybricks.com" style="color:#f4a41d; text-decoration:none;">relybricks.com</a>
+            </td>
+          </tr>
+
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

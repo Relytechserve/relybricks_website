@@ -1,0 +1,44 @@
+RELYBRICKS PROPERTY MANAGEMENT
+Personalised fee breakdown
+
+Hi {{Customer Name}},
+
+Thank you for using the Relybricks pricing calculator. Here is your personalised fee breakdown{{Property Location Clause}}, so you can see exactly how the estimate is worked out.
+
+FEE BREAKDOWN
+---------------------------------------------
+Expected monthly rent              {{Monthly Rent}}/month
+Annual rental value                {{Annual Rent}}/year
+Management rate                    {{Rate}}
+{{Minimum Fee Note}}
+Estimated annual management fee    {{Annual Fee}} + GST
+---------------------------------------------
+Formula: monthly rental value x 12 x {{Rate}} · minimum ₹21,000/year + applicable GST.
+This is an estimate based on the rental value you entered; your final fee is confirmed after we understand your property.
+
+WHAT'S INCLUDED IN ONGOING MANAGEMENT
+One end-to-end property management service from one accountable team:
+  ✓ Tenant management – tenant sourcing, screening and onboarding, and rental agreement coordination
+  ✓ Rent and tenancy – tenant communication, rent collection and follow-up, renewal and move-out coordination
+  ✓ Inspections – scheduled property inspections with photo and video reporting
+  ✓ Maintenance – maintenance coordination and urgent property issue coordination
+  ✓ Bills and payments – utility bill, property tax and association/community payment coordination
+  ✓ Vacant homes and reporting – vacant-property oversight, and owner communication and reporting
+
+WHAT'S BILLED SEPARATELY
+Repairs, third-party vendor bills, and supervision for major works (15% project fee) are billed separately only when needed — always with your approval first.
+
+NEXT STEP
+If you'd like to talk it through, just reply to this email with a couple of quick details:
+  1. Whether the property is currently vacant or tenanted
+  2. A good time for a 10-minute call or WhatsApp chat
+
+Or simply reply directly to this email — it comes straight to our team.
+
+With warm regards,
+The Relybricks Team
+Relybricks Property Management
+info@relybricks.com | +91 99520 04948 | relybricks.com
+
+--
+Relybricks Property Management · Chennai, India · relybricks.com
