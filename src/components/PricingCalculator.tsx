@@ -59,7 +59,7 @@ export default function PricingCalculator({
     try {
       const name = String(formData.get("name") || "Pricing estimate");
       await submitWebsiteEnquiry(formData, {
-        subject: `${name} - RelyBricks pricing estimate`,
+        subject: `${name} - Relybricks pricing estimate`,
       });
       trackPricingEstimateLeadSubmit();
       setLeadStatus("success");
@@ -92,7 +92,7 @@ export default function PricingCalculator({
           aria-describedby={`${inputId}-help`}
         />
         <p id={`${inputId}-help`} className="mt-2 text-xs text-stone-500">
-          For vacant homes, use the agreed expected monthly rental value.
+          For vacant homes, enter the approximate monthly rent you expect.
         </p>
       </div>
 
@@ -128,28 +128,34 @@ export default function PricingCalculator({
       )}
 
       <p className="mt-6 text-xs leading-relaxed text-stone-500">
-        This estimate covers RelyBricks&apos; property management fee. Property works, third-party
-        costs and the 15% project management fee for work undertaken are separate.
+        Covers ongoing property management. Repairs, third-party bills, and supervision for major
+        works (15% project fee) are billed separately only when needed.
       </p>
 
       {showLeadCapture && result ? (
         <div className="mt-8 border-t border-stone-100 pt-6">
           {!leadOpen ? (
-            <button
-              type="button"
-              onClick={() => setLeadOpen(true)}
-              className="text-sm font-semibold text-accent-700 hover:text-accent-600"
-            >
-              Want us to send you this estimate?
-            </button>
+            <div className="space-y-3">
+              <p className="text-sm text-stone-600">
+                We&apos;ll send a written breakdown and answer any questions about your property.
+              </p>
+              <button
+                type="button"
+                onClick={() => setLeadOpen(true)}
+                className="inline-flex w-full items-center justify-center rounded-xl bg-accent-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-accent-500/25 hover:bg-accent-700 transition-colors"
+              >
+                Get a personalised breakdown &amp; free consultation
+              </button>
+            </div>
           ) : leadStatus === "success" ? (
             <p className="rounded-xl bg-accent-50 px-4 py-3 text-sm text-accent-800">
-              Thank you — we&apos;ll send your estimate shortly.
+              Thank you — we&apos;ve received your details and our team will get back to you within 1
+              business day with your personalised breakdown.
             </p>
           ) : (
             <form onSubmit={handleLeadSubmit} className="relative space-y-4">
               <EnquiryHoneypot id={`${inputId}-company`} />
-              <p className="text-sm font-semibold text-stone-900">Want us to send you this estimate?</p>
+              <p className="text-sm font-semibold text-stone-900">Get your personalised breakdown</p>
               {leadStatus === "error" ? (
                 <p className="text-sm text-red-600">
                   Something went wrong. Please try again or email info@relybricks.com.
@@ -187,6 +193,7 @@ export default function PricingCalculator({
                   id={`${inputId}-phone`}
                   name="phone"
                   type="tel"
+                  placeholder="e.g. +91 98… — fastest way for a quick callback"
                   className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm outline-none focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20"
                 />
               </div>
@@ -210,7 +217,7 @@ export default function PricingCalculator({
                 disabled={leadStatus === "loading"}
                 className="inline-flex w-full items-center justify-center rounded-xl bg-accent-600 px-5 py-3 text-sm font-semibold text-white hover:bg-accent-700 disabled:opacity-70"
               >
-                {leadStatus === "loading" ? "Sending…" : "Send me my estimate"}
+                {leadStatus === "loading" ? "Sending…" : "Request my personalised estimate"}
               </button>
             </form>
           )}
