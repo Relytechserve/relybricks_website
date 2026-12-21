@@ -15,6 +15,12 @@ vi.mock("@/lib/formspree", () => ({
   forwardEnquiryToFormspree: (...args: unknown[]) => forwardEnquiryToFormspree(...args),
 }));
 
+const sendPricingBreakdownEmail = vi.fn();
+
+vi.mock("@/lib/pricing-breakdown-email", () => ({
+  sendPricingBreakdownEmail: (...args: unknown[]) => sendPricingBreakdownEmail(...args),
+}));
+
 import { handleWebsiteEnquiry } from "./handle-enquiry";
 
 function contactForm(extra: Record<string, string> = {}) {
@@ -38,6 +44,8 @@ describe("handleWebsiteEnquiry", () => {
       existingStatus: "Prospect",
     });
     forwardEnquiryToFormspree.mockResolvedValue(true);
+    sendPricingBreakdownEmail.mockReset();
+    sendPricingBreakdownEmail.mockResolvedValue(true);
   });
 
   it("saves the lead and forwards the email notification", async () => {
@@ -66,5 +74,35 @@ describe("handleWebsiteEnquiry", () => {
     forwardEnquiryToFormspree.mockResolvedValue(false);
     const result = await handleWebsiteEnquiry(contactForm());
     expect(result.status).toBe(502);
+  });
+
+  it("does not send a pricing breakdown for contact enquiries", async () => {
+    await handleWebsiteEnquiry(contactForm());
+    expect(sendPricingBreakdownEmail).not.toHaveBeenCalled();
+  });
+
+  it("sends a pricing breakdown for valid calculator enquiries", async () => {
+    const result = await handleWebsiteEnquiry(
+      contactForm({
+        source: "pricing_calculator",
+        monthly_rental_value: "15000",
+        message: "",
+      }),
+    );
+    expect(result.status).toBe(200);
+    expect(sendPricingBreakdownEmail).toHaveBeenCalledOnce();
+  });
+
+  it("still succeeds when the pricing breakdown email throws", async () => {
+    sendPricingBreakdownEmail.mockRejectedValue(new Error("resend down"));
+    const result = await handleWebsiteEnquiry(
+      contactForm({
+        source: "pricing_calculator",
+        monthly_rental_value: "15000",
+      }),
+    );
+    expect(result).toEqual({ status: 200, body: { ok: true } });
+    expect(saveWebsiteEnquiry).toHaveBeenCalledOnce();
+    expect(forwardEnquiryToFormspree).toHaveBeenCalledOnce();
   });
 });

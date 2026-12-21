@@ -9,6 +9,7 @@ import {
   saveWebsiteEnquiry,
 } from "@/lib/enquiry-store";
 import { forwardEnquiryToFormspree } from "@/lib/formspree";
+import { sendPricingBreakdownEmail } from "@/lib/pricing-breakdown-email";
 
 export type HandleEnquiryResult = {
   status: number;
@@ -57,7 +58,23 @@ export async function handleWebsiteEnquiry(
     }
   })();
 
-  const [saved, emailed] = await Promise.all([savePromise, emailPromise]);
+  const visitorEmailPromise = (async () => {
+    if (enquiry.formKind !== "pricing_calculator") {
+      return false;
+    }
+    try {
+      return await sendPricingBreakdownEmail(enquiry);
+    } catch (error) {
+      console.error("Pricing breakdown email could not be sent.", error);
+      return false;
+    }
+  })();
+
+  const [saved, emailed] = await Promise.all([
+    savePromise,
+    emailPromise,
+    visitorEmailPromise,
+  ]);
 
   if (emailed || saved) {
     return { status: 200, body: { ok: true } };
