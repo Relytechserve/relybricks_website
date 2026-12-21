@@ -98,8 +98,9 @@ export default function PrivacyPage() {
 
           <h2>7. Data Sharing</h2>
           <p>
-            We may share your data with: (a) service providers (e.g. Formspree for contact forms,
-            analytics providers) who process data on our behalf; (b) professional advisers where
+            We may share your data with: (a) service providers (e.g. Formspree for contact-form
+            email notifications, Supabase for storing customer and prospect records, analytics
+            providers) who process data on our behalf; (b) professional advisers where
             required; and (c) law enforcement when legally required. We do not sell your personal
             data.
           </p>

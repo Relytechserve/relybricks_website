@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useMemo, useState } from "react";
-import { submitToFormspree } from "@/lib/formspree";
+import EnquiryHoneypot from "@/components/EnquiryHoneypot";
+import { submitWebsiteEnquiry } from "@/lib/submit-enquiry";
 import {
   GST_LABEL,
   MANAGEMENT_FEE_RATE_PERCENT,
@@ -57,7 +58,7 @@ export default function PricingCalculator({
 
     try {
       const name = String(formData.get("name") || "Pricing estimate");
-      await submitToFormspree(formData, {
+      await submitWebsiteEnquiry(formData, {
         subject: `${name} - RelyBricks pricing estimate`,
       });
       trackPricingEstimateLeadSubmit();
@@ -146,7 +147,8 @@ export default function PricingCalculator({
               Thank you — we&apos;ll send your estimate shortly.
             </p>
           ) : (
-            <form onSubmit={handleLeadSubmit} className="space-y-4">
+            <form onSubmit={handleLeadSubmit} className="relative space-y-4">
+              <EnquiryHoneypot id={`${inputId}-company`} />
               <p className="text-sm font-semibold text-stone-900">Want us to send you this estimate?</p>
               {leadStatus === "error" ? (
                 <p className="text-sm text-red-600">

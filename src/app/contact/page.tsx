@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { submitToFormspree } from "@/lib/formspree";
+import EnquiryHoneypot from "@/components/EnquiryHoneypot";
+import { submitWebsiteEnquiry } from "@/lib/submit-enquiry";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -16,7 +17,8 @@ export default function ContactPage() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     try {
-      await submitToFormspree(formData, {
+      formData.set("source", "contact");
+      await submitWebsiteEnquiry(formData, {
         subject: `${formData.get("name") || "Contact"} - Relybricks`,
       });
       setSubmitted(true);
@@ -115,12 +117,13 @@ export default function ContactPage() {
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+                <form onSubmit={handleSubmit} className="relative mt-8 space-y-6">
                   {error && (
                     <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
                       {error}
                     </div>
                   )}
+                  <EnquiryHoneypot id="contact-company" />
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-stone-700 mb-2">
                       Name
@@ -157,6 +160,18 @@ export default function ContactPage() {
                       type="tel"
                       className="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-accent-500 focus:border-accent-500 outline-none"
                       placeholder="+91"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="property_location" className="block text-sm font-medium text-stone-700 mb-2">
+                      Property location <span className="text-stone-400">(optional)</span>
+                    </label>
+                    <input
+                      id="property_location"
+                      name="property_location"
+                      type="text"
+                      className="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-accent-500 focus:border-accent-500 outline-none"
+                      placeholder="e.g. Adyar, Chennai"
                     />
                   </div>
                   <div>
