@@ -43,6 +43,22 @@ describe("Footer", () => {
     );
   });
 
+  it("links Tier-1 NRI country pages from the footer", () => {
+    render(<Footer />);
+    expect(screen.getByRole("link", { name: "United Kingdom" }).getAttribute("href")).toBe(
+      "/nri-property-management-chennai-uk",
+    );
+    expect(screen.getByRole("link", { name: "United States" }).getAttribute("href")).toBe(
+      "/nri-property-management-chennai-usa",
+    );
+    expect(screen.getByRole("link", { name: "UAE & GCC" }).getAttribute("href")).toBe(
+      "/nri-property-management-chennai-uae",
+    );
+    expect(screen.getByRole("link", { name: "Singapore" }).getAttribute("href")).toBe(
+      "/nri-property-management-chennai-singapore",
+    );
+  });
+
   it("links social profiles in the contact section", () => {
     render(<Footer />);
     expect(screen.getByRole("link", { name: "LinkedIn" }).getAttribute("href")).toBe(

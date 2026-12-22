@@ -9,6 +9,10 @@ describe("llms.txt", () => {
       "/",
       "/property-management-chennai",
       "/nri-property-management-chennai",
+      "/nri-property-management-chennai-uk",
+      "/nri-property-management-chennai-usa",
+      "/nri-property-management-chennai-uae",
+      "/nri-property-management-chennai-singapore",
       "/tenant-management-chennai",
       "/property-management-cost-chennai",
       "/manage-property-in-chennai-from-abroad",
@@ -19,6 +23,10 @@ describe("llms.txt", () => {
     expect(body).toContain("https://relybricks.com/");
     expect(body).toContain("https://relybricks.com/property-management-chennai");
     expect(body).toContain("https://relybricks.com/nri-property-management-chennai");
+    expect(body).toContain("https://relybricks.com/nri-property-management-chennai-uk");
+    expect(body).toContain("https://relybricks.com/nri-property-management-chennai-usa");
+    expect(body).toContain("https://relybricks.com/nri-property-management-chennai-uae");
+    expect(body).toContain("https://relybricks.com/nri-property-management-chennai-singapore");
     expect(body).toContain("https://relybricks.com/tenant-management-chennai");
     expect(body).toContain("https://relybricks.com/property-management-cost-chennai");
     expect(body).toContain("https://relybricks.com/manage-property-in-chennai-from-abroad");
