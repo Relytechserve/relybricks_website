@@ -175,6 +175,11 @@ export const COST_RELATED: RelatedLinkItem[] = [
     href: NRI_PATH,
   },
   {
+    title: "Chennai rental yield calculator",
+    description: "Estimate gross yield, net income and illustrative TDS cash flow.",
+    href: "/chennai-nri-rental-yield-calculator",
+  },
+  {
     title: "Tenant management for rental homes",
     description: "Sourcing, screening, rent collection and renewals.",
     href: TENANT_PATH,

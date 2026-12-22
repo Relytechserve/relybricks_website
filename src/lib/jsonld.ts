@@ -213,6 +213,36 @@ export type ArticleJsonLdInput = {
   authorName?: string;
 };
 
+export type WebApplicationJsonLdInput = {
+  name: string;
+  description: string;
+  path: string;
+};
+
+/** Free browser calculator. No ratings, review counts, or paid offers. */
+export function buildWebApplication(
+  input: WebApplicationJsonLdInput,
+  base = getSiteUrl(),
+) {
+  const url = absoluteUrl(input.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: input.name,
+    description: input.description,
+    url,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Any",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "INR",
+    },
+    publisher: { "@id": organizationId(base) },
+    inLanguage: "en-IN",
+  };
+}
+
 export function buildArticle(
   input: ArticleJsonLdInput,
   base = getSiteUrl(),

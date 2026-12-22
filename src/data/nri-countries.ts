@@ -117,6 +117,11 @@ function relatedFor(
       href: "/property-management-cost-chennai",
     },
     {
+      title: "Chennai rental yield calculator",
+      description: "Estimate gross yield, net income and illustrative TDS cash flow.",
+      href: "/chennai-nri-rental-yield-calculator",
+    },
+    {
       title: "Manage property from abroad",
       description: "A practical owner guide for documents, tenants and bills.",
       href: "/manage-property-in-chennai-from-abroad",

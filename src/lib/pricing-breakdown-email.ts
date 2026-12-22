@@ -1,6 +1,6 @@
 import "server-only";
 
-import type { WebsiteEnquiry } from "@/lib/enquiries";
+import { isCalculatorFormKind, type WebsiteEnquiry } from "@/lib/enquiries";
 import {
   PRICING_BREAKDOWN_HTML_TEMPLATE,
   PRICING_BREAKDOWN_TEXT_TEMPLATE,
@@ -119,7 +119,7 @@ export function resendFromEmail(): string {
 export async function sendPricingBreakdownEmail(
   enquiry: WebsiteEnquiry,
 ): Promise<boolean> {
-  if (enquiry.formKind !== "pricing_calculator") {
+  if (!isCalculatorFormKind(enquiry.formKind)) {
     return false;
   }
 

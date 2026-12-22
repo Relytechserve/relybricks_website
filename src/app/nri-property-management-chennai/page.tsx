@@ -139,7 +139,14 @@ export default async function NriPropertyManagementChennaiPage() {
           >
             property management cost guide
           </Link>{" "}
-          for how fees are structured.
+          for how fees are structured. To estimate yield and net income, use the{" "}
+          <Link
+            href="/chennai-nri-rental-yield-calculator"
+            className="text-accent-700 font-medium hover:text-accent-600"
+          >
+            Chennai NRI rental yield calculator
+          </Link>
+          .
         </p>
       </Section>
 

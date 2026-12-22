@@ -2,6 +2,7 @@ import "server-only";
 
 import {
   enquiryToFormspreeFormData,
+  isCalculatorFormKind,
   parseWebsiteEnquiry,
 } from "@/lib/enquiries";
 import {
@@ -59,7 +60,7 @@ export async function handleWebsiteEnquiry(
   })();
 
   const visitorEmailPromise = (async () => {
-    if (enquiry.formKind !== "pricing_calculator") {
+    if (!isCalculatorFormKind(enquiry.formKind)) {
       return false;
     }
     try {

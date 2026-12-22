@@ -9,6 +9,7 @@ import {
   buildRootGraph,
   buildService,
   buildServiceWebPageGraph,
+  buildWebApplication,
   buildWebPage,
   buildWebSite,
 } from "./jsonld";
@@ -159,5 +160,24 @@ describe("JSON-LD builders", () => {
       "@id": "https://relybricks.com/#organization",
     });
     expect(article).not.toHaveProperty("review");
+  });
+
+  it("builds a free WebApplication node without ratings", () => {
+    const app = buildWebApplication(
+      {
+        name: "Chennai NRI Rental Yield & Net Income Calculator",
+        description: "Estimate rental yield.",
+        path: "/chennai-nri-rental-yield-calculator",
+      },
+      "https://relybricks.com",
+    );
+    expect(app["@type"]).toBe("WebApplication");
+    expect(app.offers).toEqual({
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "INR",
+    });
+    expect(app).not.toHaveProperty("aggregateRating");
+    expect(app).not.toHaveProperty("review");
   });
 });
