@@ -1,4 +1,5 @@
 import AccountPasswordForm from "@/components/tenant/AccountPasswordForm";
+import TenantInstallApp from "@/components/tenant/TenantInstallApp";
 import { getTenantPortalContext } from "@/lib/tenant/session";
 
 export const dynamic = "force-dynamic";
@@ -36,6 +37,8 @@ export default async function TenantAccountPage() {
           </div>
         </dl>
       </section>
+
+      <TenantInstallApp />
 
       <AccountPasswordForm hasPassword={Boolean(tenant.password_set_at)} />
     </div>

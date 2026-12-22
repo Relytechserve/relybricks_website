@@ -44,4 +44,10 @@ describe("TenantNav", () => {
     expect(screen.getByText("Tenant Portal")).toBeTruthy();
     expect(screen.getByText("Hi Priya")).toBeTruthy();
   });
+
+  it("pads the sticky header and mobile nav for iPhone safe areas", () => {
+    const { container } = render(<TenantNav firstName="Priya" />);
+    expect(container.querySelector("header")?.className).toContain("safe-area-inset-top");
+    expect(container.querySelector("nav.fixed")?.className).toContain("safe-area-inset-bottom");
+  });
 });

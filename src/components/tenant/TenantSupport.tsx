@@ -3,7 +3,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from "@/lib/c
 
 export default function TenantSupport({ message }: { message: string }) {
   return (
-    <div className="mx-auto max-w-md px-4 py-16 text-center">
+    <div className="mx-auto max-w-md px-4 py-16 pt-[calc(4rem+env(safe-area-inset-top,0px))] pb-[calc(4rem+env(safe-area-inset-bottom,0px))] text-center">
       <div className="flex justify-center">
         <TenantBrand href="/tenant/login" />
       </div>

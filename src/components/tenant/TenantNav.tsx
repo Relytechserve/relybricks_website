@@ -27,7 +27,7 @@ export default function TenantNav({ firstName }: { firstName: string }) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-stone-800 bg-stone-900/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-stone-800 bg-stone-900/95 pt-[env(safe-area-inset-top,0px)] backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
           <div className="min-w-0">
             <TenantBrand href="/tenant" tone="dark" compact />
@@ -59,7 +59,7 @@ export default function TenantNav({ firstName }: { firstName: string }) {
         </nav>
       </header>
       <nav
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-white sm:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-white pb-[env(safe-area-inset-bottom,0px)] sm:hidden"
         aria-label="Tenant"
       >
         <ul className="grid grid-cols-4">
