@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TenantInstallBanner from "@/components/tenant/TenantInstallBanner";
 import {
   currentPeriodMonth,
   daysUntil,
@@ -33,6 +34,8 @@ export default async function TenantHomePage() {
         <h1 className="font-display text-2xl font-semibold text-stone-900">Welcome, {firstName}</h1>
         <p className="mt-1 text-sm text-stone-600">Your lease, rent, and shared documents in one place.</p>
       </div>
+
+      <TenantInstallBanner />
 
       {!tenancy ? (
         <section className="rounded-2xl border border-stone-200 bg-white p-5">

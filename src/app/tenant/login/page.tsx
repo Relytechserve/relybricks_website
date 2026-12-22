@@ -106,8 +106,8 @@ export default function TenantLoginPage() {
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-stone-50">
-      <header className="border-b border-stone-800 bg-stone-900">
+    <div className="min-h-screen overflow-x-hidden bg-stone-50 pb-[env(safe-area-inset-bottom,0px)]">
+      <header className="border-b border-stone-800 bg-stone-900 pt-[env(safe-area-inset-top,0px)]">
         <div className="mx-auto flex max-w-6xl items-center px-4 py-4">
           <TenantBrand href="/tenant/login" tone="dark" />
         </div>

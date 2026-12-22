@@ -43,7 +43,7 @@ export default async function TenantAppLayout({ children }: { children: ReactNod
   }
 
   return (
-    <div className="min-h-screen pb-20 sm:pb-8">
+    <div className="min-h-screen pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-8">
       <TenantNav firstName={firstNameFromFullName(context.tenant.full_name)} />
       <div className="mx-auto max-w-3xl space-y-4 px-4 py-5">
         {context.access === "read_only" ? <ReadOnlyBanner /> : null}

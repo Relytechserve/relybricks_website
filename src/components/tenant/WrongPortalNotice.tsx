@@ -4,7 +4,7 @@ import TenantBrand from "@/components/tenant/TenantBrand";
 export default function WrongPortalNotice({ role }: { role: string | null }) {
   const owner = role === "customer";
   return (
-    <div className="mx-auto max-w-md px-4 py-16">
+    <div className="mx-auto max-w-md px-4 py-16 pt-[calc(4rem+env(safe-area-inset-top,0px))] pb-[calc(4rem+env(safe-area-inset-bottom,0px))]">
       <TenantBrand href="/tenant/login" />
       <p className="mt-6 font-display text-2xl font-semibold text-stone-900">This is the tenant portal</p>
       <p className="mt-4 text-stone-600">
