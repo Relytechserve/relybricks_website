@@ -398,7 +398,7 @@ export default function RentalYieldCalculator() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-accent-200 bg-accent-50/50 p-6 pb-28 shadow-sm sm:p-8 sm:pb-28 lg:sticky lg:top-28 lg:pb-8 lg:pr-24">
+        <div className="rounded-3xl border border-accent-200 bg-accent-50/50 p-6 pb-32 pr-24 shadow-sm sm:p-8 sm:pb-32 sm:pr-8 lg:sticky lg:top-28 lg:max-h-[calc(100vh-7.5rem)] lg:self-start lg:overflow-y-auto lg:pb-8 lg:pr-40">
           {result ? (
             <>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-700">
@@ -432,19 +432,19 @@ export default function RentalYieldCalculator() {
               <dl className="mt-6 space-y-2 text-sm text-stone-700">
                 <div className="flex justify-between gap-4">
                   <dt>Gross rent</dt>
-                  <dd className="font-medium text-stone-900">
+                  <dd className="whitespace-nowrap font-medium text-stone-900">
                     {money(result.grossAnnualRent)}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt>Minus vacancy ({result.vacancyMonths} months)</dt>
-                  <dd className="font-medium text-stone-900">
+                  <dd className="whitespace-nowrap font-medium text-stone-900">
                     −{money(result.vacancyLoss)}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt>Minus owner-paid maintenance & upkeep</dt>
-                  <dd className="font-medium text-stone-900">
+                  <dd className="whitespace-nowrap font-medium text-stone-900">
                     −{money(result.ownerPaidCosts)}
                   </dd>
                 </div>
@@ -453,7 +453,7 @@ export default function RentalYieldCalculator() {
                     Minus RelyBricks fee ({MANAGEMENT_FEE_RATE_PERCENT}% /{" "}
                     {formatInr(MINIMUM_ANNUAL_MANAGEMENT_FEE_INR)} min + GST)
                   </dt>
-                  <dd className="font-medium text-stone-900">
+                  <dd className="whitespace-nowrap font-medium text-stone-900">
                     −{money(result.managementFeeWithGst)}
                   </dd>
                 </div>
@@ -468,7 +468,7 @@ export default function RentalYieldCalculator() {
                 </div>
                 <div className="flex justify-between gap-4 border-t border-accent-200 pt-3 font-semibold text-stone-950">
                   <dt>Pre-TDS net rental income</dt>
-                  <dd>{money(result.preTdsNetIncome)}</dd>
+                  <dd className="whitespace-nowrap">{money(result.preTdsNetIncome)}</dd>
                 </div>
               </dl>
 
