@@ -9,6 +9,9 @@ export const ROBOTS_DISALLOW = [
   "/register",
   "/reset-password",
   "/auth/",
+  "/tenant",
+  "/tenant/",
+  "/api/tenant/",
 ] as const;
 
 /** AI search crawlers (not training crawlers). GPTBot and ClaudeBot are intentionally omitted. */
