@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import TenantBrand from "@/components/tenant/TenantBrand";
 import { createClient } from "@/lib/supabase";
 
 const links = [
@@ -26,16 +27,16 @@ export default function TenantNav({ firstName }: { firstName: string }) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-stone-800 bg-stone-900/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-accent-700">RelyBricks</p>
-            <p className="font-display text-lg font-semibold text-stone-900">Hi {firstName}</p>
+          <div className="min-w-0">
+            <TenantBrand href="/tenant" tone="dark" compact />
+            <p className="mt-1 truncate text-sm text-stone-300">Hi {firstName}</p>
           </div>
           <button
             type="button"
             onClick={() => void signOut()}
-            className="rounded-lg px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100"
+            className="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-stone-200 hover:bg-white/10"
           >
             Sign out
           </button>
@@ -48,7 +49,7 @@ export default function TenantNav({ firstName }: { firstName: string }) {
                 key={link.href}
                 href={link.href}
                 className={`rounded-xl px-4 py-2 text-sm font-medium ${
-                  active ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-700"
+                  active ? "bg-accent-600 text-white" : "bg-white/10 text-stone-200 hover:bg-white/15"
                 }`}
               >
                 {link.label}

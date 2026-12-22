@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import TenantAdvertBanner from "@/components/tenant/TenantAdvertBanner";
+import TenantBrand from "@/components/tenant/TenantBrand";
+import TenantPromoSlider from "@/components/tenant/TenantPromoSlider";
 import { createClient } from "@/lib/supabase";
 
 type Tab = "magic" | "password";
@@ -30,25 +33,29 @@ export default function TenantLoginPage() {
     setLoading(true);
     setError(null);
     setNotice(null);
-    const supabase = createClient();
-    if (!supabase) {
+    try {
+      const response = await fetch("/api/tenant/auth/magic-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const payload = (await response.json().catch(() => null)) as
+        | { ok?: boolean; message?: string; error?: string }
+        | null;
+      setLoading(false);
+      if (!response.ok || !payload?.ok) {
+        setError(payload?.error || "Sign-in is temporarily unavailable. Please try again shortly.");
+        return;
+      }
+      setOtpSent(true);
+      setNotice(
+        payload.message ||
+          "If your email is linked to a Relybricks tenancy, we've sent a sign-in link to your inbox.",
+      );
+    } catch {
       setLoading(false);
       setError("Sign-in is temporarily unavailable. Please try again shortly.");
-      return;
     }
-
-    const redirectTo = `${window.location.origin}/tenant/auth/callback?next=/tenant`;
-    const { error: otpError } = await supabase.auth.signInWithOtp({
-      email: email.trim(),
-      options: { emailRedirectTo: redirectTo, shouldCreateUser: false },
-    });
-    setLoading(false);
-    if (otpError) {
-      setError(otpError.message);
-      return;
-    }
-    setOtpSent(true);
-    setNotice("Check your email for a sign-in link. You can also enter the 6-digit code if you received one.");
   }
 
   async function verifyCode(event: React.FormEvent) {
@@ -99,111 +106,137 @@ export default function TenantLoginPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-md flex-col px-4 py-12 sm:justify-center">
-      <p className="text-xs font-semibold uppercase tracking-wide text-accent-700">RelyBricks</p>
-      <h1 className="mt-2 font-display text-3xl font-semibold text-stone-900">Tenant sign in</h1>
-      <p className="mt-2 text-stone-600">Use the email RelyBricks invited. Magic link is the fastest way in.</p>
+    <div className="min-h-screen overflow-x-hidden bg-stone-50">
+      <header className="border-b border-stone-800 bg-stone-900">
+        <div className="mx-auto flex max-w-6xl items-center px-4 py-4">
+          <TenantBrand href="/tenant/login" tone="dark" />
+        </div>
+      </header>
 
-      <div className="mt-6 grid grid-cols-2 rounded-xl bg-stone-200 p-1">
-        <button
-          type="button"
-          onClick={() => setTab("magic")}
-          className={`rounded-lg py-2 text-sm font-medium ${tab === "magic" ? "bg-white text-stone-900 shadow-sm" : "text-stone-600"}`}
-        >
-          Magic link
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab("password")}
-          className={`rounded-lg py-2 text-sm font-medium ${tab === "password" ? "bg-white text-stone-900 shadow-sm" : "text-stone-600"}`}
-        >
-          Password
-        </button>
-      </div>
+      <main className="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start lg:gap-8 lg:py-10">
+        <section className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm sm:p-7">
+          <TenantBrand href="/tenant/login" />
+          <h1 className="mt-5 font-display text-3xl font-semibold text-stone-900">Tenant sign in</h1>
+          <p className="mt-2 text-stone-600">
+            Use the email RelyBricks invited. We will send a one-time sign-in link from Relybricks
+            Property Management.
+          </p>
 
-      {notice && (
-        <p className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800" role="status">
-          {notice}
-        </p>
-      )}
-      {error && (
-        <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
-          {error}
-        </p>
-      )}
+          <div className="mt-6 grid grid-cols-2 rounded-xl bg-stone-200 p-1">
+            <button
+              type="button"
+              onClick={() => {
+                setTab("magic");
+                setError(null);
+                setNotice(null);
+              }}
+              className={`rounded-lg py-2 text-sm font-medium ${tab === "magic" ? "bg-white text-stone-900 shadow-sm" : "text-stone-600"}`}
+            >
+              Magic link
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setTab("password");
+                setError(null);
+                setNotice(null);
+              }}
+              className={`rounded-lg py-2 text-sm font-medium ${tab === "password" ? "bg-white text-stone-900 shadow-sm" : "text-stone-600"}`}
+            >
+              Password
+            </button>
+          </div>
 
-      {tab === "magic" ? (
-        <form onSubmit={(event) => void (otpSent ? verifyCode(event) : sendMagicLink(event))} className="mt-6 space-y-4">
-          <label className="block text-sm font-medium text-stone-700">
-            Email
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-accent-500"
-              placeholder="you@example.com"
-            />
-          </label>
-          {otpSent && (
-            <label className="block text-sm font-medium text-stone-700">
-              6-digit code
-              <input
-                type="text"
-                inputMode="numeric"
-                value={otp}
-                onChange={(event) => setOtp(event.target.value)}
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-accent-500"
-                placeholder="Optional if you opened the link"
-              />
-            </label>
+          {notice && (
+            <p className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800" role="status">
+              {notice}
+            </p>
           )}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-xl bg-accent-600 py-3 text-sm font-semibold text-white hover:bg-accent-500 disabled:opacity-70"
-          >
-            {loading ? "Please wait…" : otpSent ? "Verify code" : "Email me a sign-in link"}
-          </button>
-        </form>
-      ) : (
-        <form onSubmit={(event) => void signInWithPassword(event)} className="mt-6 space-y-4">
-          <label className="block text-sm font-medium text-stone-700">
-            Email
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-accent-500"
-            />
-          </label>
-          <label className="block text-sm font-medium text-stone-700">
-            Password
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-accent-500"
-            />
-          </label>
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-xl bg-accent-600 py-3 text-sm font-semibold text-white hover:bg-accent-500 disabled:opacity-70"
-          >
-            {loading ? "Signing in…" : "Sign in"}
-          </button>
-        </form>
-      )}
+          {error && (
+            <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+              {error}
+            </p>
+          )}
 
-      <p className="mt-8 text-center text-sm text-stone-600">
-        Property owner?{" "}
-        <Link href="/login" className="font-medium text-accent-700 underline">
-          Open the owner portal
-        </Link>
-      </p>
+          {tab === "magic" ? (
+            <form onSubmit={(event) => void (otpSent ? verifyCode(event) : sendMagicLink(event))} className="mt-6 space-y-4">
+              <label className="block text-sm font-medium text-stone-700">
+                Email
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-accent-500"
+                  placeholder="you@example.com"
+                />
+              </label>
+              {otpSent && (
+                <label className="block text-sm font-medium text-stone-700">
+                  6-digit code
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={otp}
+                    onChange={(event) => setOtp(event.target.value)}
+                    className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-accent-500"
+                    placeholder="Optional if you opened the email link"
+                  />
+                </label>
+              )}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full rounded-xl bg-accent-600 py-3 text-sm font-semibold text-white hover:bg-accent-500 disabled:opacity-70"
+              >
+                {loading ? "Please wait…" : otpSent ? "Verify code" : "Email me a sign-in link"}
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={(event) => void signInWithPassword(event)} className="mt-6 space-y-4">
+              <label className="block text-sm font-medium text-stone-700">
+                Email
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-accent-500"
+                />
+              </label>
+              <label className="block text-sm font-medium text-stone-700">
+                Password
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-accent-500"
+                />
+              </label>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full rounded-xl bg-accent-600 py-3 text-sm font-semibold text-white hover:bg-accent-500 disabled:opacity-70"
+              >
+                {loading ? "Signing in…" : "Sign in"}
+              </button>
+            </form>
+          )}
+
+          <p className="mt-8 text-center text-sm text-stone-600">
+            Property owner?{" "}
+            <Link href="/login" className="font-medium text-accent-700 underline">
+              Open the owner portal
+            </Link>
+          </p>
+        </section>
+
+        <div className="space-y-4">
+          <TenantPromoSlider />
+          <TenantAdvertBanner />
+        </div>
+      </main>
     </div>
   );
 }

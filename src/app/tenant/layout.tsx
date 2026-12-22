@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function TenantRootLayout({ children }: { children: ReactNode }) {
-  return <div className="min-h-screen bg-stone-50 text-stone-800">{children}</div>;
+  return <div className="min-h-screen overflow-x-hidden bg-stone-50 text-stone-800">{children}</div>;
 }
