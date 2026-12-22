@@ -398,7 +398,7 @@ export default function RentalYieldCalculator() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-accent-200 bg-accent-50/50 p-6 shadow-sm sm:p-8">
+        <div className="rounded-3xl border border-accent-200 bg-accent-50/50 p-6 pb-28 shadow-sm sm:p-8 sm:pb-28 lg:sticky lg:top-28 lg:pb-8 lg:pr-24">
           {result ? (
             <>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-700">
@@ -486,8 +486,11 @@ export default function RentalYieldCalculator() {
                   </p>
                 ) : null}
                 <p className="mt-3 text-xs leading-relaxed text-stone-300">
-                  TDS withheld at source: {formatInr(result.tdsWithheld)} (
-                  {Math.round(result.tdsRate * 100)}%). This is cash withheld,
+                  TDS withheld at source: {formatInr(result.tdsWithheld)}
+                  {currency !== "INR"
+                    ? ` (about ${money(result.tdsWithheld)})`
+                    : ""}{" "}
+                  ({Math.round(result.tdsRate * 100)}%). This is cash withheld,
                   not your final income-tax liability. Final tax can differ after
                   standard deduction, municipal tax, interest and DTAA relief.
                 </p>

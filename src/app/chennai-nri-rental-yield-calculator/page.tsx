@@ -45,9 +45,11 @@ export default function ChennaiNriRentalYieldCalculatorPage() {
         secondaryCta={{ href: CONTACT_PHONE_TEL, label: `Call ${CONTACT_PHONE_DISPLAY}` }}
       />
 
-      <Section>
-        <RentalYieldCalculator />
-      </Section>
+      <section className="pb-16 lg:pb-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <RentalYieldCalculator />
+        </div>
+      </section>
 
       <Section
         title="How gross vs net rental yield works for NRIs in Chennai"
