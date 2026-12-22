@@ -26,7 +26,8 @@ function hashSessionPage(nextPath: string): string {
 </head>
 <body>
   <main>
-    <p style="letter-spacing:.12em; text-transform:uppercase; font-size:12px; font-weight:700; color:#b66f07;">Relybricks</p>
+    <img src="/images/logo.png" alt="RPM Relybricks Property Management" width="180" height="65" style="display:block; margin:0 auto 12px auto; height:48px; width:auto;">
+    <p style="letter-spacing:.12em; text-transform:uppercase; font-size:12px; font-weight:700; color:#b66f07;">Relybricks Property Management · Tenant Portal</p>
     <h1 style="font-size:1.5rem; margin:0.5rem 0;">Signing you in…</h1>
     <p>Please wait while we open your tenant portal.</p>
     <noscript><p><a href="/tenant/login">Continue to tenant sign in</a></p></noscript>

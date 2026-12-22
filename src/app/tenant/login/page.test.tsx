@@ -32,6 +32,14 @@ vi.mock("@/lib/supabase", () => ({
   }),
 }));
 
+vi.mock("next/image", () => ({
+  default: ({ alt }: { alt: string }) => {
+    // Test mock for next/image.
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img alt={alt} />;
+  },
+}));
+
 import TenantLoginPage from "./page";
 
 describe("tenant login magic link", () => {
@@ -82,5 +90,15 @@ describe("tenant login magic link", () => {
         "If your email is linked to a Relybricks tenancy, we've sent a sign-in link to your inbox.",
       ),
     ).toBeTruthy();
+  });
+
+  it("shows the RPM logo, promo slider, and featured advert slot", () => {
+    render(<TenantLoginPage />);
+
+    expect(screen.getAllByAltText("RPM Relybricks Property Management").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Relybricks Property Management").length).toBeGreaterThan(0);
+    expect(screen.getByRole("heading", { name: "Move-in savings from trusted Chennai partners" })).toBeTruthy();
+    expect(screen.getByText("Featured Partner Banner")).toBeTruthy();
+    expect(screen.getByText("728×90 / Responsive Slot")).toBeTruthy();
   });
 });

@@ -1,10 +1,12 @@
 import Link from "next/link";
+import TenantBrand from "@/components/tenant/TenantBrand";
 
 export default function WrongPortalNotice({ role }: { role: string | null }) {
   const owner = role === "customer";
   return (
     <div className="mx-auto max-w-md px-4 py-16">
-      <p className="font-display text-2xl font-semibold text-stone-900">This is the tenant portal</p>
+      <TenantBrand href="/tenant/login" />
+      <p className="mt-6 font-display text-2xl font-semibold text-stone-900">This is the tenant portal</p>
       <p className="mt-4 text-stone-600">
         {owner
           ? "You are signed in as a property owner. Tenant pages stay separate from the owner portal."
