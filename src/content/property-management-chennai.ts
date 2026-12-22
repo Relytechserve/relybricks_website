@@ -130,6 +130,11 @@ export const HUB_FAQS: FaqItem[] = [
       "RelyBricks charges 12% of your property's annual rental value, subject to a minimum annual management fee of ₹21,000 + applicable GST. See the property management cost guide for examples.",
   },
   {
+    question: "Which areas of Chennai does RelyBricks cover?",
+    answer:
+      "RelyBricks manages homes across Chennai, including OMR, ECR, Adyar and Thiruvanmiyur, Anna Nagar and Mogappair, Velachery and Madipakkam, Porur and Valasaravakkam, Pallavaram and Tambaram, and Medavakkam and Pallikaranai. Dedicated corridor pages describe local property types and upkeep. Apartments, villas and bungalows are in scope; plots are quoted separately.",
+  },
+  {
     question: "How do I start?",
     answer:
       "Call +91 99520 04948 or share details on the contact page. RelyBricks has said it will propose a clear plan within one business day.",

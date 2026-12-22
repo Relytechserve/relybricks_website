@@ -13,6 +13,14 @@ describe("llms.txt", () => {
       "/nri-property-management-chennai-usa",
       "/nri-property-management-chennai-uae",
       "/nri-property-management-chennai-singapore",
+      "/property-management-omr-chennai",
+      "/property-management-adyar-chennai",
+      "/property-management-velachery-chennai",
+      "/property-management-anna-nagar-chennai",
+      "/property-management-ecr-chennai",
+      "/property-management-porur-chennai",
+      "/property-management-tambaram-chennai",
+      "/property-management-medavakkam-chennai",
       "/tenant-management-chennai",
       "/property-management-cost-chennai",
       "/manage-property-in-chennai-from-abroad",
@@ -27,6 +35,14 @@ describe("llms.txt", () => {
     expect(body).toContain("https://relybricks.com/nri-property-management-chennai-usa");
     expect(body).toContain("https://relybricks.com/nri-property-management-chennai-uae");
     expect(body).toContain("https://relybricks.com/nri-property-management-chennai-singapore");
+    expect(body).toContain("https://relybricks.com/property-management-omr-chennai");
+    expect(body).toContain("https://relybricks.com/property-management-adyar-chennai");
+    expect(body).toContain("https://relybricks.com/property-management-velachery-chennai");
+    expect(body).toContain("https://relybricks.com/property-management-anna-nagar-chennai");
+    expect(body).toContain("https://relybricks.com/property-management-ecr-chennai");
+    expect(body).toContain("https://relybricks.com/property-management-porur-chennai");
+    expect(body).toContain("https://relybricks.com/property-management-tambaram-chennai");
+    expect(body).toContain("https://relybricks.com/property-management-medavakkam-chennai");
     expect(body).toContain("https://relybricks.com/tenant-management-chennai");
     expect(body).toContain("https://relybricks.com/property-management-cost-chennai");
     expect(body).toContain("https://relybricks.com/manage-property-in-chennai-from-abroad");

@@ -9,6 +9,14 @@ export const LLMS_CORE_PATHS = [
   "/nri-property-management-chennai-usa",
   "/nri-property-management-chennai-uae",
   "/nri-property-management-chennai-singapore",
+  "/property-management-omr-chennai",
+  "/property-management-adyar-chennai",
+  "/property-management-velachery-chennai",
+  "/property-management-anna-nagar-chennai",
+  "/property-management-ecr-chennai",
+  "/property-management-porur-chennai",
+  "/property-management-tambaram-chennai",
+  "/property-management-medavakkam-chennai",
   "/tenant-management-chennai",
   "/property-management-cost-chennai",
   "/manage-property-in-chennai-from-abroad",
@@ -28,6 +36,9 @@ export function buildLlmsTxt(base = getSiteUrl()): string {
 
 ## Core pages
 ${urls.map((url) => `- ${url}`).join("\n")}
+
+## Chennai corridors
+RelyBricks publishes dedicated pages for OMR, Adyar and Thiruvanmiyur, Velachery and Madipakkam, Anna Nagar and Mogappair, ECR, Porur and Valasaravakkam, Pallavaram and Tambaram, and Medavakkam and Pallikaranai.
 
 ## Services
 RelyBricks supports tenant lifecycle management, property inspections, maintenance coordination, payments, remote reporting, refurbishment, buying/selling support and land/plot care.

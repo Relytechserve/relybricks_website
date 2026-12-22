@@ -11,6 +11,7 @@ import Section from "@/components/content/Section";
 import StatRow from "@/components/content/StatRow";
 import JsonLd from "@/components/JsonLd";
 import { AEO_STATS } from "@/content/aeo-shared";
+import { CHENNAI_CORRIDOR_NAV } from "@/data/chennai-corridors";
 import {
   HUB_AUDIENCE,
   HUB_BREADCRUMBS,
@@ -96,6 +97,26 @@ export default function PropertyManagementChennaiPage() {
 
       <Section title="How management starts" tone="muted">
         <ProcessSteps steps={HUB_STEPS} />
+      </Section>
+
+      <Section
+        title="Areas We Cover in Chennai"
+        intro="RelyBricks manages apartments, villas and bungalows across these Chennai corridors. Each page covers local pockets, typical homes and owner questions."
+      >
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {CHENNAI_CORRIDOR_NAV.map((area) => (
+            <Link
+              key={area.path}
+              href={area.path}
+              className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm hover:border-accent-300 hover:shadow-md transition-all"
+            >
+              <h3 className="text-sm font-semibold text-stone-950">{area.hubTitle}</h3>
+              <p className="mt-2 text-sm text-stone-600 leading-relaxed">
+                {area.hubDescription}
+              </p>
+            </Link>
+          ))}
+        </div>
       </Section>
 
       <Section title="Property types and what it costs" width="prose">
