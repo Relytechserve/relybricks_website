@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { PhoneIcon } from "@heroicons/react/24/outline";
 import AskAiWidget from "@/components/AskAiWidget";
 import { CONTACT_PHONE_TEL, CONTACT_WHATSAPP_HREF } from "@/lib/contact";
@@ -23,12 +24,16 @@ function trackFloatingCallClick(source: string) {
 }
 
 export default function LayoutShell({ children }: LayoutShellProps) {
+  const pathname = usePathname();
+  const isTenantPortal = pathname === "/tenant" || pathname.startsWith("/tenant/");
+
   return (
     <div className="relative w-full min-w-0">
-      <Tiles rows={28} cols={10} tileSize="md" className="opacity-40" />
+      {isTenantPortal ? null : <Tiles rows={28} cols={10} tileSize="md" className="opacity-40" />}
       <div className="relative z-10 w-full min-w-0">
         {children}
 
+        {isTenantPortal ? null : (
         <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
           <AskAiWidget />
 
@@ -50,6 +55,7 @@ export default function LayoutShell({ children }: LayoutShellProps) {
             <PhoneIcon className="h-5 w-5" aria-hidden />
           </a>
         </div>
+        )}
       </div>
     </div>
   );

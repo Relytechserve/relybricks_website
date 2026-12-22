@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { DM_Sans, Sora } from "next/font/google";
 import "./globals.css";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import CookieConsent from "@/components/CookieConsent";
 import LayoutShell from "@/components/LayoutShell";
+import SiteChrome from "@/components/SiteChrome";
 import RootJsonLd from "@/components/RootJsonLd";
 import { RECOVERY_CAPTURE_SCRIPT } from "@/lib/recovery-link";
 import { getSiteUrl } from "@/lib/site";
@@ -114,10 +112,7 @@ export default function RootLayout({
           `}
         </Script>
         <LayoutShell>
-          <Navigation />
-          <main className="flex-1 w-full min-w-0">{children}</main>
-          <Footer />
-          <CookieConsent />
+          <SiteChrome>{children}</SiteChrome>
         </LayoutShell>
       </body>
     </html>
