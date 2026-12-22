@@ -1,9 +1,14 @@
 export const ENQUIRY_SOURCES = {
   contact: "Website contact form",
   pricing_calculator: "Website pricing calculator",
+  yield_calculator: "Website rental yield calculator",
 } as const;
 
 export type EnquiryFormKind = keyof typeof ENQUIRY_SOURCES;
+
+export function isCalculatorFormKind(formKind: EnquiryFormKind): boolean {
+  return formKind === "pricing_calculator" || formKind === "yield_calculator";
+}
 
 export const HONEYPOT_FIELD = "_gotcha";
 
@@ -67,7 +72,11 @@ export function parseWebsiteEnquiry(formData: FormData): EnquiryParseResult {
 
   const rawSource = readField(formData, "source");
   const formKind: EnquiryFormKind =
-    rawSource === "pricing_calculator" ? "pricing_calculator" : "contact";
+    rawSource === "pricing_calculator"
+      ? "pricing_calculator"
+      : rawSource === "yield_calculator"
+        ? "yield_calculator"
+        : "contact";
 
   const name = readField(formData, "name");
   const email = normalizeEmail(readField(formData, "email"));
@@ -90,6 +99,13 @@ export function parseWebsiteEnquiry(formData: FormData): EnquiryParseResult {
   if (formKind === "contact" && !message) {
     return { ok: false, spam: false, error: "Please enter a message." };
   }
+  if (formKind === "yield_calculator" && !propertyLocation) {
+    return {
+      ok: false,
+      spam: false,
+      error: "Please enter the property location in Chennai.",
+    };
+  }
 
   const monthlyRentalValue = optionalField(
     readField(formData, "monthly_rental_value"),
@@ -110,7 +126,9 @@ export function parseWebsiteEnquiry(formData: FormData): EnquiryParseResult {
     subjectFromForm ||
     (formKind === "pricing_calculator"
       ? `${name} - RelyBricks pricing estimate`
-      : `${name} - Relybricks`);
+      : formKind === "yield_calculator"
+        ? `${name} - RelyBricks rental yield estimate`
+        : `${name} - Relybricks`);
 
   return {
     ok: true,

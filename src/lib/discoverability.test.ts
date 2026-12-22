@@ -36,6 +36,10 @@ describe("internal discoverability", () => {
     const nri = read("src/app/nri-property-management-chennai/page.tsx");
     expect(nri).toContain("/manage-property-in-chennai-from-abroad");
     expect(nri).toContain("/property-management-cost-chennai");
+    expect(nri).toContain("/chennai-nri-rental-yield-calculator");
+
+    const cost = read("src/app/property-management-cost-chennai/page.tsx");
+    expect(cost).toContain("/chennai-nri-rental-yield-calculator");
   });
 
   it("links all eight Chennai corridor pages from the city hub", () => {

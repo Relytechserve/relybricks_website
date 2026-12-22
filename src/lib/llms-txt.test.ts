@@ -23,6 +23,7 @@ describe("llms.txt", () => {
       "/property-management-medavakkam-chennai",
       "/tenant-management-chennai",
       "/property-management-cost-chennai",
+      "/chennai-nri-rental-yield-calculator",
       "/manage-property-in-chennai-from-abroad",
       "/services",
       "/aboutus",
@@ -45,6 +46,7 @@ describe("llms.txt", () => {
     expect(body).toContain("https://relybricks.com/property-management-medavakkam-chennai");
     expect(body).toContain("https://relybricks.com/tenant-management-chennai");
     expect(body).toContain("https://relybricks.com/property-management-cost-chennai");
+    expect(body).toContain("https://relybricks.com/chennai-nri-rental-yield-calculator");
     expect(body).toContain("https://relybricks.com/manage-property-in-chennai-from-abroad");
     expect(body).toContain("https://relybricks.com/services");
     expect(body).toContain("https://relybricks.com/aboutus");

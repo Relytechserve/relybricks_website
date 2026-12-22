@@ -29,6 +29,7 @@ describe("sitemap", () => {
       "https://relybricks.com/property-management-medavakkam-chennai",
       "https://relybricks.com/tenant-management-chennai",
       "https://relybricks.com/property-management-cost-chennai",
+      "https://relybricks.com/chennai-nri-rental-yield-calculator",
       "https://relybricks.com/manage-property-in-chennai-from-abroad",
       "https://relybricks.com/aboutus",
       "https://relybricks.com/referral",

@@ -93,6 +93,19 @@ describe("handleWebsiteEnquiry", () => {
     expect(sendPricingBreakdownEmail).toHaveBeenCalledOnce();
   });
 
+  it("sends a pricing breakdown for valid yield calculator enquiries", async () => {
+    const result = await handleWebsiteEnquiry(
+      contactForm({
+        source: "yield_calculator",
+        monthly_rental_value: "30000",
+        property_location: "Adyar, Chennai",
+        message: "Chennai NRI rental yield calculator enquiry",
+      }),
+    );
+    expect(result.status).toBe(200);
+    expect(sendPricingBreakdownEmail).toHaveBeenCalledOnce();
+  });
+
   it("still succeeds when the pricing breakdown email throws", async () => {
     sendPricingBreakdownEmail.mockRejectedValue(new Error("resend down"));
     const result = await handleWebsiteEnquiry(

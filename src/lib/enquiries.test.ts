@@ -59,6 +59,39 @@ describe("parseWebsiteEnquiry", () => {
     expect(result.enquiry.monthlyRentalValue).toBe("25000");
   });
 
+  it("parses a yield calculator enquiry without requiring a contact-form message", () => {
+    const result = parseWebsiteEnquiry(
+      form({
+        name: "Meera",
+        email: "meera@example.com",
+        source: "yield_calculator",
+        property_location: "Anna Nagar, Chennai",
+        monthly_rental_value: "30000",
+        message: "Chennai NRI rental yield calculator enquiry",
+      }),
+    );
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.enquiry.formKind).toBe("yield_calculator");
+    expect(result.enquiry.source).toBe("Website rental yield calculator");
+    expect(result.enquiry.propertyLocation).toBe("Anna Nagar, Chennai");
+  });
+
+  it("rejects a yield calculator enquiry without a property location", () => {
+    const result = parseWebsiteEnquiry(
+      form({
+        name: "Meera",
+        email: "meera@example.com",
+        source: "yield_calculator",
+        monthly_rental_value: "30000",
+      }),
+    );
+    expect(result.ok).toBe(false);
+    if (result.ok || result.spam) return;
+    expect(result.error).toMatch(/location/i);
+  });
+
   it("treats a filled honeypot as spam", () => {
     const result = parseWebsiteEnquiry(
       form({

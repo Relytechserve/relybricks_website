@@ -184,6 +184,11 @@ export const NRI_RELATED: RelatedLinkItem[] = [
     href: "/property-management-cost-chennai",
   },
   {
+    title: "Chennai rental yield calculator",
+    description: "Estimate gross yield, net income and illustrative TDS cash flow.",
+    href: "/chennai-nri-rental-yield-calculator",
+  },
+  {
     title: "Property management services in Chennai",
     description: "The full service set for local and overseas owners.",
     href: HUB_PATH,

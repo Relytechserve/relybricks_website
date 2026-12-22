@@ -4,6 +4,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import {
   buildEnquiryNote,
   escapeIlikeExact,
+  isCalculatorFormKind,
   type WebsiteEnquiry,
 } from "@/lib/enquiries";
 
@@ -87,7 +88,7 @@ function prospectInsertPayload(enquiry: WebsiteEnquiry, note: string) {
     name: enquiry.name,
     email: enquiry.email,
     phone: enquiry.phone,
-    whatsapp: enquiry.formKind === "pricing_calculator" ? enquiry.phone : null,
+    whatsapp: isCalculatorFormKind(enquiry.formKind) ? enquiry.phone : null,
     preferred_contact: enquiry.phone ? "both" : "email",
     status: "Prospect",
     lifecycle_stage: "prospect",
@@ -108,7 +109,7 @@ async function fillEmptyProspectFields(
   const patch: Record<string, string> = {};
   if (!existing.phone && enquiry.phone) patch.phone = enquiry.phone;
   if (
-    enquiry.formKind === "pricing_calculator" &&
+    isCalculatorFormKind(enquiry.formKind) &&
     !existing.whatsapp &&
     enquiry.phone
   ) {

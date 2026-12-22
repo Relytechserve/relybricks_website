@@ -124,6 +124,17 @@ export default function PropertyManagementCostChennaiPage() {
         <div className="mt-10 max-w-xl">
           <PricingCalculator />
         </div>
+        <p className="mt-6 text-sm sm:text-base text-stone-600 leading-relaxed max-w-3xl">
+          To estimate rental yield and net income after vacancy, maintenance, the
+          management fee and illustrative TDS, use the{" "}
+          <Link
+            href="/chennai-nri-rental-yield-calculator"
+            className="text-accent-700 font-medium hover:text-accent-600"
+          >
+            Chennai NRI rental yield calculator
+          </Link>
+          .
+        </p>
       </Section>
 
       <Section title="What the annual management fee includes" tone="muted">

@@ -19,6 +19,7 @@ export const LLMS_CORE_PATHS = [
   "/property-management-medavakkam-chennai",
   "/tenant-management-chennai",
   "/property-management-cost-chennai",
+  "/chennai-nri-rental-yield-calculator",
   "/manage-property-in-chennai-from-abroad",
   "/services",
   "/aboutus",

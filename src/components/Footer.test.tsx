@@ -59,6 +59,13 @@ describe("Footer", () => {
     );
   });
 
+  it("links the rental yield calculator from quick links", () => {
+    render(<Footer />);
+    expect(
+      screen.getByRole("link", { name: "Rental yield calculator" }).getAttribute("href"),
+    ).toBe("/chennai-nri-rental-yield-calculator");
+  });
+
   it("links social profiles in the contact section", () => {
     render(<Footer />);
     expect(screen.getByRole("link", { name: "LinkedIn" }).getAttribute("href")).toBe(

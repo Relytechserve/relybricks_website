@@ -15,6 +15,7 @@ const footerLinks = [
   { href: "/aboutus", label: "About Us" },
   { href: "/services", label: "Services" },
   { href: "/contact", label: "Contact" },
+  { href: "/chennai-nri-rental-yield-calculator", label: "Rental yield calculator" },
   { href: "/referral", label: "Refer a friend" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms & Conditions" },
