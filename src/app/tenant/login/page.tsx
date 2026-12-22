@@ -30,25 +30,29 @@ export default function TenantLoginPage() {
     setLoading(true);
     setError(null);
     setNotice(null);
-    const supabase = createClient();
-    if (!supabase) {
+    try {
+      const response = await fetch("/api/tenant/auth/magic-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const payload = (await response.json().catch(() => null)) as
+        | { ok?: boolean; message?: string; error?: string }
+        | null;
+      setLoading(false);
+      if (!response.ok || !payload?.ok) {
+        setError(payload?.error || "Sign-in is temporarily unavailable. Please try again shortly.");
+        return;
+      }
+      setOtpSent(true);
+      setNotice(
+        payload.message ||
+          "If your email is linked to a Relybricks tenancy, we've sent a sign-in link to your inbox.",
+      );
+    } catch {
       setLoading(false);
       setError("Sign-in is temporarily unavailable. Please try again shortly.");
-      return;
     }
-
-    const redirectTo = `${window.location.origin}/tenant/auth/callback?next=/tenant`;
-    const { error: otpError } = await supabase.auth.signInWithOtp({
-      email: email.trim(),
-      options: { emailRedirectTo: redirectTo, shouldCreateUser: false },
-    });
-    setLoading(false);
-    if (otpError) {
-      setError(otpError.message);
-      return;
-    }
-    setOtpSent(true);
-    setNotice("Check your email for a sign-in link. You can also enter the 6-digit code if you received one.");
   }
 
   async function verifyCode(event: React.FormEvent) {
@@ -102,19 +106,27 @@ export default function TenantLoginPage() {
     <div className="mx-auto flex min-h-screen max-w-md flex-col px-4 py-12 sm:justify-center">
       <p className="text-xs font-semibold uppercase tracking-wide text-accent-700">RelyBricks</p>
       <h1 className="mt-2 font-display text-3xl font-semibold text-stone-900">Tenant sign in</h1>
-      <p className="mt-2 text-stone-600">Use the email RelyBricks invited. Magic link is the fastest way in.</p>
+      <p className="mt-2 text-stone-600">Use the email RelyBricks invited. We will send a one-time sign-in link from Relybricks Property Management.</p>
 
       <div className="mt-6 grid grid-cols-2 rounded-xl bg-stone-200 p-1">
         <button
           type="button"
-          onClick={() => setTab("magic")}
+          onClick={() => {
+            setTab("magic");
+            setError(null);
+            setNotice(null);
+          }}
           className={`rounded-lg py-2 text-sm font-medium ${tab === "magic" ? "bg-white text-stone-900 shadow-sm" : "text-stone-600"}`}
         >
           Magic link
         </button>
         <button
           type="button"
-          onClick={() => setTab("password")}
+          onClick={() => {
+            setTab("password");
+            setError(null);
+            setNotice(null);
+          }}
           className={`rounded-lg py-2 text-sm font-medium ${tab === "password" ? "bg-white text-stone-900 shadow-sm" : "text-stone-600"}`}
         >
           Password
@@ -154,7 +166,7 @@ export default function TenantLoginPage() {
                 value={otp}
                 onChange={(event) => setOtp(event.target.value)}
                 className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-accent-500"
-                placeholder="Optional if you opened the link"
+                placeholder="Optional if you opened the email link"
               />
             </label>
           )}

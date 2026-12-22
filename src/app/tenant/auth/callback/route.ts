@@ -1,24 +1,61 @@
-import { createServerClient } from "@supabase/ssr";
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { isRecoveryOtpType } from "@/lib/recovery-link";
-import { createServiceSupabaseClient } from "@/lib/supabase-server";
 import { safeTenantNextPath } from "@/lib/tenant/access";
+import {
+  createTenantCallbackSupabase,
+  stampTenantActivatedFromCallback,
+  tenantCallbackSuccessUrl,
+} from "@/lib/tenant/auth-callback-session";
 
-type CookieToSet = {
-  name: string;
-  value: string;
-  options?: Parameters<NextResponse["cookies"]["set"]>[2];
-};
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-async function stampActivated(userId: string) {
-  const service = createServiceSupabaseClient();
-  if (!service) return;
-  await service
-    .from("tenants")
-    .update({ activated_at: new Date().toISOString() })
-    .eq("auth_user_id", userId)
-    .is("activated_at", null);
+function hashSessionPage(nextPath: string): string {
+  const next = JSON.stringify(nextPath);
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signing in | Relybricks Tenant Portal</title>
+  <style>
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#f8fafc; color:#0f172a; font-family: ui-sans-serif, system-ui, sans-serif; }
+    main { max-width: 28rem; padding: 2rem; text-align: center; }
+    p { color:#475569; }
+  </style>
+</head>
+<body>
+  <main>
+    <p style="letter-spacing:.12em; text-transform:uppercase; font-size:12px; font-weight:700; color:#b66f07;">Relybricks</p>
+    <h1 style="font-size:1.5rem; margin:0.5rem 0;">Signing you in…</h1>
+    <p>Please wait while we open your tenant portal.</p>
+    <noscript><p><a href="/tenant/login">Continue to tenant sign in</a></p></noscript>
+  </main>
+  <script>
+    (function () {
+      var nextPath = ${next};
+      var params = new URLSearchParams(location.hash.charAt(0) === "#" ? location.hash.slice(1) : "");
+      new URLSearchParams(location.search).forEach(function (value, key) { params.set(key, value); });
+      var access = params.get("access_token");
+      var refresh = params.get("refresh_token");
+      var error = params.get("error") || params.get("error_code") || params.get("error_description");
+      function fail() { location.replace("/tenant/login?error=auth"); }
+      if (error || !access || !refresh) { fail(); return; }
+      fetch("/api/tenant/auth/session", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ access_token: access, refresh_token: refresh, next: nextPath })
+      }).then(function (response) { return response.json().then(function (body) { return { ok: response.ok, body: body }; }); })
+        .then(function (result) {
+          if (!result.ok || !result.body || !result.body.ok) { fail(); return; }
+          location.replace(result.body.next || nextPath);
+        })
+        .catch(fail);
+    })();
+  </script>
+</body>
+</html>`;
 }
 
 export async function GET(request: Request) {
@@ -27,46 +64,22 @@ export async function GET(request: Request) {
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type");
   const next = safeTenantNextPath(searchParams.get("next"));
-  const successUrl = `${origin}${next}`;
+  const successUrl = tenantCallbackSuccessUrl(origin, next);
   const failureUrl = `${origin}/tenant/login?error=auth`;
 
   const hasCode = Boolean(code);
   const hasOtp = Boolean(tokenHash && isRecoveryOtpType(type));
   if (!hasCode && !hasOtp) {
-    return NextResponse.redirect(failureUrl);
+    return new NextResponse(hashSessionPage(next), {
+      status: 200,
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+      },
+    });
   }
 
-  const cookieStore = await cookies();
-  const pendingCookies: CookieToSet[] = [];
-  let response = NextResponse.redirect(successUrl);
-
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll();
-        },
-        setAll(cookiesToSet: CookieToSet[]) {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            try {
-              cookieStore.set(name, value, options);
-            } catch {
-              // Route-handler redirects keep cookies on the response below.
-            }
-            const existing = pendingCookies.findIndex((cookie) => cookie.name === name);
-            if (existing >= 0) pendingCookies.splice(existing, 1);
-            pendingCookies.push({ name, value, options });
-          });
-          response = NextResponse.redirect(successUrl);
-          pendingCookies.forEach(({ name, value, options }) => {
-            response.cookies.set(name, value, options);
-          });
-        },
-      },
-    },
-  );
+  const { supabase, getResponse } = await createTenantCallbackSupabase(successUrl);
 
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
@@ -83,8 +96,8 @@ export async function GET(request: Request) {
     data: { user },
   } = await supabase.auth.getUser();
   if (user) {
-    await stampActivated(user.id);
+    await stampTenantActivatedFromCallback(user.id);
   }
 
-  return response;
+  return getResponse();
 }

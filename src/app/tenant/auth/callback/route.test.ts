@@ -4,6 +4,7 @@ const cookieSet = vi.fn();
 const getAll = vi.fn(() => [{ name: "sb-existing", value: "1" }]);
 const exchangeCodeForSession = vi.fn();
 const verifyOtp = vi.fn();
+const setSession = vi.fn();
 const getUser = vi.fn();
 
 vi.mock("next/headers", () => ({
@@ -48,17 +49,28 @@ vi.mock("@supabase/ssr", () => ({
         }
         return result;
       },
+      setSession: async (args: { access_token: string; refresh_token: string }) => {
+        const result = await setSession(args);
+        if (!result.error) {
+          options.cookies.setAll([
+            { name: "sb-access-token", value: "hash-cookie", options: { path: "/", httpOnly: true } },
+          ]);
+        }
+        return result;
+      },
       getUser,
     },
   }),
 }));
 
 import { GET } from "./route";
+import { POST as POST_SESSION } from "@/app/api/tenant/auth/session/route";
 
 beforeEach(() => {
   cookieSet.mockReset();
   exchangeCodeForSession.mockReset();
   verifyOtp.mockReset();
+  setSession.mockReset();
   getUser.mockReset();
   getUser.mockResolvedValue({ data: { user: { id: "tenant-user" } } });
   process.env.NEXT_PUBLIC_SUPABASE_URL = "https://ofkhtpnsagtcemuycmpp.supabase.co";
@@ -78,6 +90,20 @@ describe("tenant auth callback", () => {
     expect(response.headers.get("set-cookie")).toContain("sb-access-token=session-cookie");
   });
 
+  it("verifies a magic-link token hash and keeps the session cookie", async () => {
+    verifyOtp.mockResolvedValue({ error: null });
+
+    const response = await GET(
+      new Request(
+        "https://relybricks.com/tenant/auth/callback?token_hash=hashed&type=magiclink&next=/tenant",
+      ),
+    );
+
+    expect(response.headers.get("location")).toBe("https://relybricks.com/tenant");
+    expect(response.headers.get("set-cookie")).toContain("sb-access-token=otp-cookie");
+    expect(verifyOtp).toHaveBeenCalledWith({ token_hash: "hashed", type: "magiclink" });
+  });
+
   it("rejects an owner-portal next path", async () => {
     exchangeCodeForSession.mockResolvedValue({ error: null });
 
@@ -88,8 +114,38 @@ describe("tenant auth callback", () => {
     expect(response.headers.get("location")).toBe("https://relybricks.com/tenant");
   });
 
-  it("sends a callback with no token to tenant login", async () => {
-    const response = await GET(new Request("https://relybricks.com/tenant/auth/callback"));
-    expect(response.headers.get("location")).toBe("https://relybricks.com/tenant/login?error=auth");
+  it("returns a hash-session page when the callback has no query token", async () => {
+    const response = await GET(new Request("https://relybricks.com/tenant/auth/callback?next=/tenant"));
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toContain("text/html");
+    const html = await response.text();
+    expect(html).toContain("access_token");
+    expect(html).toContain("/api/tenant/auth/session");
+  });
+});
+
+describe("POST /api/tenant/auth/session", () => {
+  it("adopts implicit hash tokens and sets the session cookie", async () => {
+    setSession.mockResolvedValue({ error: null });
+
+    const response = await POST_SESSION(
+      new Request("https://relybricks.com/api/tenant/auth/session", {
+        method: "POST",
+        headers: { origin: "https://relybricks.com", "content-type": "application/json" },
+        body: JSON.stringify({
+          access_token: "access",
+          refresh_token: "refresh",
+          next: "/tenant",
+        }),
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({ ok: true, next: "/tenant" });
+    expect(response.headers.get("set-cookie")).toContain("sb-access-token=hash-cookie");
+    expect(setSession).toHaveBeenCalledWith({
+      access_token: "access",
+      refresh_token: "refresh",
+    });
   });
 });
