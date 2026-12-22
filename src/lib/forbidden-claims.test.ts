@@ -33,9 +33,6 @@ const FORBIDDEN = [
   /NoBroker/i,
   /4\.9\s*\/\s*5/,
   /\b38 properties\b/i,
-  /Velachery/,
-  /\bOMR\b/,
-  /Adyar/,
   /12\/12/,
   /₹16,000/,
   /\b16000\b/,
@@ -72,7 +69,6 @@ describe("homepage stats", () => {
     expect(source).not.toContain("₹16,000");
     expect(source).not.toContain("Basic");
     expect(source).not.toContain("4.9");
-    expect(source).not.toContain("Velachery");
     expect(source).not.toContain("12/12");
     expect(source).toContain("Sample portfolio — illustrative only");
     expect(source).toContain("Example property");

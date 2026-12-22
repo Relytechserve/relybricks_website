@@ -38,6 +38,12 @@ describe("internal discoverability", () => {
     expect(nri).toContain("/property-management-cost-chennai");
   });
 
+  it("links all eight Chennai corridor pages from the city hub", () => {
+    const hub = read("src/app/property-management-chennai/page.tsx");
+    expect(hub).toContain("Areas We Cover in Chennai");
+    expect(hub).toContain("CHENNAI_CORRIDOR_NAV");
+  });
+
   it("exposes Tier-1 NRI country pages from the hub content and footer", () => {
     const nriContent = read("src/content/nri-property-management-chennai.ts");
     expect(nriContent).toContain("/nri-property-management-chennai-uk");

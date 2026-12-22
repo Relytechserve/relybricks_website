@@ -103,6 +103,15 @@ describe("/property-management-chennai", () => {
     expect(html).not.toContain("₹16,000");
     expect(html).toContain("tenant sourcing");
     expect(html).toContain("Vacant property care");
+    expect(text).toContain("Areas We Cover in Chennai");
+    expect(html).toContain("/property-management-omr-chennai");
+    expect(html).toContain("/property-management-adyar-chennai");
+    expect(html).toContain("/property-management-velachery-chennai");
+    expect(html).toContain("/property-management-anna-nagar-chennai");
+    expect(html).toContain("/property-management-ecr-chennai");
+    expect(html).toContain("/property-management-porur-chennai");
+    expect(html).toContain("/property-management-tambaram-chennai");
+    expect(html).toContain("/property-management-medavakkam-chennai");
   });
 
   it("emits Service, BreadcrumbList and matching FAQ schema", () => {
