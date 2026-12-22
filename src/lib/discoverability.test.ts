@@ -37,4 +37,16 @@ describe("internal discoverability", () => {
     expect(nri).toContain("/manage-property-in-chennai-from-abroad");
     expect(nri).toContain("/property-management-cost-chennai");
   });
+
+  it("exposes Tier-1 NRI country pages from the hub content and footer", () => {
+    const nriContent = read("src/content/nri-property-management-chennai.ts");
+    expect(nriContent).toContain("/nri-property-management-chennai-uk");
+    expect(nriContent).toContain("/nri-property-management-chennai-usa");
+    expect(nriContent).toContain("/nri-property-management-chennai-uae");
+    expect(nriContent).toContain("/nri-property-management-chennai-singapore");
+
+    const footer = read("src/components/Footer.tsx");
+    expect(footer).toContain("NRI Locations");
+    expect(footer).toContain("NRI_COUNTRY_NAV");
+  });
 });

@@ -54,7 +54,7 @@ function visibleText(html: string) {
 }
 
 function parseJsonLdBlocks(html: string): unknown[] {
-  return [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(
+  return Array.from(html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)).map(
     (match) => JSON.parse(match[1]),
   );
 }

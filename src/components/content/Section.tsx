@@ -23,7 +23,7 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`py-16 lg:py-24 ${tone === "muted" ? "bg-stone-50" : "bg-white"}`}
+      className={`py-16 lg:py-24 scroll-mt-28 ${tone === "muted" ? "bg-stone-50" : "bg-white"}`}
     >
       <div
         className={`mx-auto px-4 sm:px-6 lg:px-8 ${

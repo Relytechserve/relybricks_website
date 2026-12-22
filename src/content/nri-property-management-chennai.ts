@@ -154,6 +154,26 @@ export const NRI_FAQS: FaqItem[] = [
 
 export const NRI_RELATED: RelatedLinkItem[] = [
   {
+    title: "Owners in the United Kingdom",
+    description: "Chennai property care for UK-based NRIs.",
+    href: "/nri-property-management-chennai-uk",
+  },
+  {
+    title: "Owners in the United States",
+    description: "Remote oversight across the US–India time gap.",
+    href: "/nri-property-management-chennai-usa",
+  },
+  {
+    title: "Owners in the UAE & GCC",
+    description: "Investor portfolios, handover and WhatsApp-friendly follow-up.",
+    href: "/nri-property-management-chennai-uae",
+  },
+  {
+    title: "Owners in Singapore",
+    description: "Family homes, vacant-care and photo-documented repairs.",
+    href: "/nri-property-management-chennai-singapore",
+  },
+  {
     title: "How to manage property from abroad",
     description: "A practical owner guide — documents, access, tenants and bills.",
     href: "/manage-property-in-chennai-from-abroad",
